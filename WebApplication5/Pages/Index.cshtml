@@ -1,0 +1,133 @@
+﻿@page
+@model IndexModel
+@using WebApplication5.Models
+@{
+    ViewData["Title"] = "Реєстрація на подію";
+}
+
+<h2>Реєстрація на подію</h2>
+
+@if (Model.ShowTable && Model.Registrations.Any())
+{
+    <h3>Наділені дані реєстрації</h3>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Повне ім'я</th>
+                <th>Email</th>
+                <th>Телефон</th>
+                <th>Вік</th>
+                <th>Кількість</th>
+                <th>Тип квитка</th>
+                <th>Формат</th>
+                <th>Обід</th>
+                <th>Сертифікат</th>
+                <th>Коментар</th>
+                <th>Час</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model.Registrations)
+            {
+                <tr>
+                    <td>@r.FullName</td>
+                    <td>@r.Email</td>
+                    <td>@r.Phone</td>
+                    <td>@r.Age</td>
+                    <td>@r.Quantity</td>
+                    <td>@r.Ticket</td>
+                    <td>@r.ParticipationFormat</td>
+                    <td>@(r.LunchIncluded ? "Так" : "Ні")</td>
+                    <td>@(r.NeedCertificate ? "Так" : "Ні")</td>
+                    <td>@r.Comment</td>
+                    <td>@r.RegisteredAt.ToString("g")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <fieldset>
+        <legend>1. Персональні дані</legend>
+
+        <div class="mb-3">
+            <label asp-for="NewRegistration.FullName" class="form-label"></label>
+            <input asp-for="NewRegistration.FullName" class="form-control" />
+            <span asp-validation-for="NewRegistration.FullName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="NewRegistration.Email" class="form-label"></label>
+            <input asp-for="NewRegistration.Email" type="email" class="form-control" />
+            <span asp-validation-for="NewRegistration.Email" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="NewRegistration.Phone" class="form-label"></label>
+            <input asp-for="NewRegistration.Phone" type="tel" class="form-control" />
+            <span asp-validation-for="NewRegistration.Phone" class="text-danger"></span>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>2. Дані участі</legend>
+
+        <div class="mb-3">
+            <label asp-for="NewRegistration.Age" class="form-label"></label>
+            <input asp-for="NewRegistration.Age" type="number" class="form-control" />
+            <span asp-validation-for="NewRegistration.Age" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="NewRegistration.Quantity" class="form-label"></label>
+            <input asp-for="NewRegistration.Quantity" type="number" min="1" class="form-control" />
+            <span asp-validation-for="NewRegistration.Quantity" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="NewRegistration.Ticket" class="form-label"></label>
+            <select asp-for="NewRegistration.Ticket" class="form-select" asp-items="Html.GetEnumSelectList<TicketType>()"></select>
+            <span asp-validation-for="NewRegistration.Ticket" class="text-danger"></span>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>3. Формат участі</legend>
+        <div class="form-check">
+            <input asp-for="NewRegistration.ParticipationFormat" class="form-check-input" type="radio" value="Online" id="pfOnline" name="NewRegistration.ParticipationFormat" />
+            <label class="form-check-label" for="pfOnline">Online</label>
+        </div>
+        <div class="form-check">
+            <input asp-for="NewRegistration.ParticipationFormat" class="form-check-input" type="radio" value="Offline" id="pfOffline" name="NewRegistration.ParticipationFormat" />
+            <label class="form-check-label" for="pfOffline">Offline</label>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>4. Додаткові опції</legend>
+        <div class="form-check">
+            <input asp-for="NewRegistration.LunchIncluded" class="form-check-input" type="checkbox" id="lunch" />
+            <label class="form-check-label" for="lunch">Обід включено</label>
+        </div>
+        <div class="form-check">
+            <input asp-for="NewRegistration.NeedCertificate" class="form-check-input" type="checkbox" id="cert" />
+            <label class="form-check-label" for="cert">Потрібен сертифікат</label>
+        </div>
+    </fieldset>
+
+    <div class="mb-3">
+        <label asp-for="NewRegistration.Comment" class="form-label"></label>
+        <textarea asp-for="NewRegistration.Comment" class="form-control"></textarea>
+        <span asp-validation-for="NewRegistration.Comment" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit</button>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
